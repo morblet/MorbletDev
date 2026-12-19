@@ -31,7 +31,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           Skip to content
         </a>
         <Providers>
-          <Nav xUrl={site.xUrl} />
+          <Nav xUrl={site.xUrl} githubUrl={site.githubUrl} />
           <main id="main">{children}</main>
           <Footer />
         </Providers>

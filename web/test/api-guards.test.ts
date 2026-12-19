@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { checkRpcBody, RPC_ALLOWED, RPC_MAX_BATCH } from "../lib/server/rpcAllow";
 import { clientIp, sharedCount, sharedStore, takeToken, type Bucket } from "../lib/server/limit";
-import { storeUrl, xHandleFrom } from "../lib/config";
+import { githubUrlFrom, storeUrl, xHandleFrom } from "../lib/config";
 
 const call = (method: string, id: unknown = 1) => ({ jsonrpc: "2.0", id, method, params: [] });
 
@@ -119,5 +119,19 @@ describe("config parsers", () => {
     expect(storeUrl("https://evil.example/?u=chromewebstore.google.com", chrome)).toBeNull();
     expect(storeUrl("", chrome)).toBeNull();
     expect(storeUrl(undefined, chrome)).toBeNull();
+  });
+});
+
+describe("githubUrlFrom", () => {
+  it("keeps github.com owner and owner/repo links", () => {
+    expect(githubUrlFrom("https://github.com/morblet/MorbletDev")).toBe("https://github.com/morblet/MorbletDev");
+    expect(githubUrlFrom(" https://github.com/morblet/MorbletDev/ ")).toBe("https://github.com/morblet/MorbletDev");
+    expect(githubUrlFrom("https://www.github.com/morblet")).toBe("https://github.com/morblet");
+  });
+
+  it("hides anything else", () => {
+    for (const v of ["", undefined, "http://github.com/morblet/MorbletDev", "https://gitlab.com/morblet/x", "https://github.com.evil.io/a/b", "https://github.com/a/b/tree/main", "javascript:alert(1)", "https://github.com/bad name/x"]) {
+      expect(githubUrlFrom(v)).toBeNull();
+    }
   });
 });

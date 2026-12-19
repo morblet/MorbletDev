@@ -3,6 +3,7 @@ import { chainByKey, explorerAddress } from "@morblet/core";
 import { platformToken, site } from "@/lib/config";
 import { TOOLS } from "@/lib/tools";
 import { Wordmark } from "./Logo";
+import { GitHubLogo } from "./GitHubLogo";
 import { XLogo } from "./XLogo";
 
 export function Footer() {
@@ -17,6 +18,11 @@ export function Footer() {
           {site.xUrl && (
             <a href={site.xUrl} target="_blank" rel="noreferrer noopener" className="mt-5 inline-flex items-center gap-2 text-sm text-muted hover:text-text">
               <XLogo className="size-3.5" /> Follow on X @{site.xHandle}
+            </a>
+          )}
+          {site.githubUrl && (
+            <a href={site.githubUrl} target="_blank" rel="noreferrer noopener" className="mt-3 flex w-fit items-center gap-2 text-sm text-muted hover:text-text">
+              <GitHubLogo className="size-3.5" /> Read the source on GitHub
             </a>
           )}
         </div>

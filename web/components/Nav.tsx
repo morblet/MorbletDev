@@ -7,9 +7,10 @@ import { ChevronDown, Menu, X } from "lucide-react";
 import { TOOLS, TOOL_GROUPS } from "@/lib/tools";
 import { LAUNCHES, isLive } from "@/lib/launch";
 import { Wordmark } from "./Logo";
+import { GitHubLogo } from "./GitHubLogo";
 import { XLogo } from "./XLogo";
 
-export function Nav({ xUrl }: { xUrl: string | null }) {
+export function Nav({ xUrl, githubUrl }: { xUrl: string | null; githubUrl: string | null }) {
   const path = usePathname();
   const [open, setOpen] = useState(false);
   const [toolsOpen, setToolsOpen] = useState(false);
@@ -129,6 +130,11 @@ export function Nav({ xUrl }: { xUrl: string | null }) {
           {xUrl && (
             <a href={xUrl} target="_blank" rel="noreferrer noopener" aria-label="Morblet on X" className="inline-flex size-9 items-center justify-center rounded-[var(--radius-ctl)] text-muted transition-colors hover:bg-surface hover:text-text">
               <XLogo className="size-4" />
+            </a>
+          )}
+          {githubUrl && (
+            <a href={githubUrl} target="_blank" rel="noreferrer noopener" aria-label="Morblet source code on GitHub" title="Source code on GitHub" className="inline-flex size-9 items-center justify-center rounded-[var(--radius-ctl)] text-muted transition-colors hover:bg-surface hover:text-text">
+              <GitHubLogo className="size-4" />
             </a>
           )}
           <button

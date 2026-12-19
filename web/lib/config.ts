@@ -12,7 +12,15 @@ export const site = {
   get xUrl(): string | null {
     return this.xHandle ? `https://x.com/${this.xHandle}` : null;
   },
+  /** Public source repository. Empty or anything that is not a github.com owner/repo URL hides the link. */
+  githubUrl: githubUrlFrom(process.env.NEXT_PUBLIC_GITHUB_URL || project.github),
 };
+
+/** Accepts https://github.com/owner or https://github.com/owner/repo; returns the clean URL or null. */
+export function githubUrlFrom(raw: string | undefined): string | null {
+  const m = /^https:\/\/(www\.)?github\.com\/([A-Za-z0-9-]{1,39})(\/[A-Za-z0-9._-]{1,100})?\/?$/.exec((raw ?? "").trim());
+  return m ? `https://github.com/${m[2]}${m[3] ?? ""}` : null;
+}
 
 /** Accepts "name", "@name" or a full x.com / twitter.com URL; returns the bare handle or "". */
 export function xHandleFrom(raw: string | undefined): string {
