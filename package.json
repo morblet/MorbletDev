@@ -1,0 +1,28 @@
+{
+  "name": "morblet",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "workspaces": [
+    "packages/core",
+    "packages/cli",
+    "packages/extension",
+    "web"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w web",
+    "build": "npm run build -w morblet-cli && npm run build -w web",
+    "test": "npm run test -w @morblet/core && npm run test -w morblet-cli && npm run test -w @morblet/extension && npm run test -w web",
+    "typecheck": "npm run typecheck -w @morblet/core && npm run typecheck -w morblet-cli && npm run typecheck -w @morblet/extension && npm run typecheck -w web",
+    "lint": "npm run lint -w web",
+    "check:colors": "node scripts/check-colors.mjs",
+    "check:secrets": "node scripts/check-secrets.mjs",
+    "build:extension": "npm run build -w @morblet/extension"
+  },
+  "engines": {
+    "node": ">=20.9"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "name": "morblet-cli",
+  "version": "0.1.3",
+  "private": true,
+  "description": "Scan agent skills and repos for wallet-stealing code, read what you sign, and give AI agents a wallet with limits.",
+  "type": "module",
+  "bin": {
+    "morblet": "./dist/cli.js",
+    "portcullis": "./dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "build:standalone": "tsup --config tsup.standalone.ts && node ../../scripts/release-cli.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "commander": "15.1.0",
+    "picocolors": "1.1.1",
+    "viem": "2.58.4",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@morblet/core": "0.1.0",
+    "@types/node": "26.6.6",
+    "tsup": "9.0.0",
+    "typescript": "6.0.3",
+    "vitest": "5.1.1"
+  },
+  "engines": {
+    "node": ">=20.9"
+  }
+}

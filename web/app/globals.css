@@ -1,0 +1,303 @@
+@import "tailwindcss";
+
+/* Design tokens. The only place colors are defined (see docs/DESIGN.md). */
+:root {
+  --bg: #08070d;
+  --bg-raised: #0e0c16;
+  --surface: #121020;
+  --surface-2: #1a1729;
+  --line: #221f33;
+  --line-strong: #2f2b45;
+  --text: #ece9f7;
+  --text-muted: #9590ad;
+  --text-faint: #6d6887;
+  --accent: #9b7bff;
+  --accent-strong: #b7a1ff;
+  --accent-ink: #140b33;
+  --danger: #ff6b85;
+  --danger-bg: #2a1019;
+  --warning: #ffb454;
+  --warning-bg: #2a1d0c;
+  --clear: #6ee7b7;
+  --clear-bg: #0f2a20;
+  --info: #7cc4ff;
+  --info-bg: #0f1d2e;
+  --focus: #b7a1ff;
+  --radius-card: 3px;
+  --radius-ctl: 2px;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-raised: var(--bg-raised);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-text: var(--text);
+  --color-muted: var(--text-muted);
+  --color-faint: var(--text-faint);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-ink: var(--accent-ink);
+  --color-danger: var(--danger);
+  --color-danger-bg: var(--danger-bg);
+  --color-warning: var(--warning);
+  --color-warning-bg: var(--warning-bg);
+  --color-clear: var(--clear);
+  --color-clear-bg: var(--clear-bg);
+  --color-info: var(--info);
+  --color-info-bg: var(--info-bg);
+  --font-sans: var(--font-text), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-code), ui-monospace, SFMono-Regular, monospace;
+  --font-display: var(--font-disp), var(--font-text), ui-sans-serif, sans-serif;
+  --radius-card: 3px;
+  --radius-ctl: 2px;
+}
+
+html {
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background: var(--bg);
+  min-height: 100dvh;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+  letter-spacing: -0.02em;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Thin top bar shown while a route loads. */
+@keyframes hf-loadbar {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(250%);
+  }
+}
+.hf-loadbar {
+  animation: hf-loadbar 1.1s ease-in-out infinite;
+}
+
+@keyframes hf-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+.hf-skeleton {
+  background: var(--surface-2);
+  border-radius: 2px;
+  animation: hf-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes hf-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.hf-rise {
+  animation: hf-rise 420ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* Scan line used in the verdict moment. */
+@keyframes hf-sweep {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+.hf-sweep {
+  animation: hf-sweep 900ms cubic-bezier(0.3, 0.6, 0.2, 1) 1 both;
+}
+
+/*
+ * Material: the gate. Iron bars that cross, a rivet at every joint, teeth on the lower edge.
+ * One language for the hero, the buttons, section marks and dividers. Colors come from the tokens above.
+ */
+.pc-lattice {
+  --pc-bar: var(--line-strong);
+  --pc-rivet: var(--text-faint);
+  --pc-cell: 48px;
+  --pc-w: 2px;
+  background-image:
+    radial-gradient(circle at 50% 50%, var(--pc-rivet) 0 calc(var(--pc-w) + 0.75px), transparent calc(var(--pc-w) + 1.25px)),
+    linear-gradient(90deg, transparent calc(50% - var(--pc-w) / 2), var(--pc-bar) calc(50% - var(--pc-w) / 2) calc(50% + var(--pc-w) / 2), transparent calc(50% + var(--pc-w) / 2)),
+    linear-gradient(transparent calc(50% - var(--pc-w) / 2), var(--pc-bar) calc(50% - var(--pc-w) / 2) calc(50% + var(--pc-w) / 2), transparent calc(50% + var(--pc-w) / 2));
+  background-size: var(--pc-cell) var(--pc-cell);
+  background-position: center top;
+}
+
+/* Spikes along the bottom edge, one under every vertical bar. */
+.pc-teeth {
+  --pc-tooth: 12px;
+  background-image: conic-gradient(from -24deg at 50% 100%, var(--pc-bar, var(--line-strong)) 48deg, transparent 0);
+  background-size: var(--pc-cell, 48px) var(--pc-tooth);
+  background-repeat: repeat-x;
+  background-position: center top;
+}
+
+/* A gate rail between sections: one horizontal bar with short uprights and teeth. */
+.pc-rail {
+  --pc-bar: var(--line-strong);
+  --pc-cell: 48px;
+  height: 14px;
+  background-image:
+    linear-gradient(var(--pc-bar) 0 2px, transparent 2px),
+    linear-gradient(90deg, transparent calc(50% - 1px), var(--pc-bar) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)),
+    conic-gradient(from -24deg at 50% 100%, var(--pc-bar) 48deg, transparent 0);
+  background-size:
+    100% 2px,
+    var(--pc-cell) 8px,
+    var(--pc-cell) 6px;
+  background-position:
+    0 0,
+    center 0,
+    center 8px;
+  background-repeat: no-repeat, repeat-x, repeat-x;
+}
+
+/* Small lattice tile in front of section labels. */
+.pc-mark {
+  --pc-cell: 7px;
+  --pc-w: 1.5px;
+  --pc-bar: var(--accent);
+  --pc-rivet: var(--accent-strong);
+  width: 14px;
+  height: 14px;
+  background-position: 0 0;
+}
+
+/* Buttons: iron bars inside the face; on hover the bars lift like the gate. */
+.pc-bars {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.pc-bars::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: repeating-linear-gradient(90deg, transparent 0 11px, color-mix(in srgb, var(--accent-ink) 16%, transparent) 11px 13px);
+  transition: transform 380ms cubic-bezier(0.7, 0, 0.2, 1);
+}
+.pc-bars:hover::before,
+.pc-bars:focus-visible::before {
+  transform: translateY(-100%);
+}
+
+/* Display face: one, with character. */
+.pc-display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 0.92;
+}
+
+/* Opening moment: the gate is down when the page appears and lifts in about 0.9 s. */
+@keyframes pc-gate-lift {
+  0%,
+  15% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-102%);
+  }
+}
+.pc-gate {
+  --pc-bar: color-mix(in srgb, var(--accent) 45%, var(--line-strong));
+  --pc-rivet: var(--accent-strong);
+  --pc-cell: 72px;
+  --pc-w: 5px;
+  position: absolute;
+  inset: 0 0 12px;
+  z-index: 40;
+  pointer-events: none;
+  background-color: color-mix(in srgb, var(--bg) 62%, transparent);
+  animation: pc-gate-lift 0.9s cubic-bezier(0.65, 0, 0.25, 1) both;
+}
+@keyframes pc-reveal {
+  0%,
+  30% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+.pc-reveal {
+  animation: pc-reveal 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pc-gate {
+    display: none;
+  }
+  .pc-reveal {
+    animation: none;
+  }
+  .pc-bars::before {
+    transition: none;
+  }
+  .pc-bars:hover::before,
+  .pc-bars:focus-visible::before {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+textarea,
+input,
+select {
+  font: inherit;
+}

@@ -1,0 +1,32 @@
+{
+ "result": [
+  {
+   "calls": [
+    {
+     "returnData": "0x0000000000000000000000000000000000000000000000000000000000000001",
+     "logs": [
+      {
+       "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+       "topics": [
+        "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+        "0x00000000000000000000000037305b1cd40574e4c5ce33f8e8306be057fd7341",
+        "0x0000000000000000000000003333333333333333333333333333333333333333"
+       ],
+       "data": "0x00000000000000000000000000000000000000000000000000000000000f4240",
+       "blockNumber": "0x193ea04",
+       "transactionHash": "0xca4bda37ccb9d1e422d0886eb8ebdace2f3229e86ac24fce6c71348f092779df",
+       "transactionIndex": "0x0",
+       "blockHash": "0x501bdd10fc9dc19c1a1d7328838d2f3a43ca9835117cea4040aaff4a37610ff0",
+       "blockTimestamp": "0x6b02ec23",
+       "logIndex": "0x0",
+       "removed": false
+      }
+     ],
+     "gasUsed": "0xb05c",
+     "maxUsedGas": "0xb05c",
+     "status": "0x1"
+    }
+   ]
+  }
+ ]
+}

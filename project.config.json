@@ -1,0 +1,24 @@
+{
+  "name": "Morblet",
+  "tagline": "A second look at everything you sign.",
+  "description": "Morblet turns wallet prompts into plain sentences, finds approvals you forgot, scans agent code for key theft and gives AI agents a wallet with a ceiling.",
+  "siteUrl": "https://morblet.vercel.app",
+  "aliases": ["https://portcullis-sec.vercel.app"],
+  "xHandle": "",
+  "platformToken": {
+    "name": "",
+    "ticker": "",
+    "contracts": {
+      "robinhood": "",
+      "base": ""
+    }
+  },
+  "cli": {
+    "npmPackage": "morblet-cli",
+    "published": false
+  },
+  "extension": {
+    "chromeWebStoreUrl": "",
+    "edgeAddonsUrl": ""
+  }
+}

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Morblet</title>
+    <link rel="stylesheet" href="theme.css" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="popup">
+    <header class="top">
+      <!--MARK-->
+      <span class="brand">Morblet</span>
+    </header>
+    <label class="switch">
+      <input id="enabled" type="checkbox" />
+      <span>Check requests before the wallet</span>
+    </label>
+    <p id="status" class="muted small"></p>
+    <ul class="small muted list">
+      <li>Checks the site against phishing lists.</li>
+      <li>Explains signatures and transactions in plain words.</li>
+      <li>Simulates transactions to show what leaves your wallet.</li>
+      <li>Never sees your keys and never signs anything.</li>
+    </ul>
+    <a id="site" class="link small" target="_blank" rel="noreferrer">Open Morblet</a>
+    <script src="popup.js"></script>
+  </body>
+</html>

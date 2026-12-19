@@ -1,0 +1,222 @@
+{
+  "note": "Skill Watch list. Add an entry, then run `node scripts/skill-watch-baseline.mjs` to record its first scan. ids are lowercase slugs used in /watch and /badge/<id>.svg.",
+  "entries": [
+    {
+      "id": "anthropic-skills",
+      "name": "Anthropic Skills",
+      "kind": "skill",
+      "url": "https://github.com/anthropics/skills"
+    },
+    {
+      "id": "openai-skills",
+      "name": "OpenAI Skills",
+      "kind": "skill",
+      "url": "https://github.com/openai/skills"
+    },
+    {
+      "id": "superpowers",
+      "name": "Superpowers",
+      "kind": "skill",
+      "url": "https://github.com/obra/superpowers"
+    },
+    {
+      "id": "mcp-reference-servers",
+      "name": "MCP reference servers",
+      "kind": "mcp",
+      "url": "https://github.com/modelcontextprotocol/servers"
+    },
+    {
+      "id": "github-mcp-server",
+      "name": "GitHub MCP Server",
+      "kind": "mcp",
+      "url": "https://github.com/github/github-mcp-server"
+    },
+    {
+      "id": "playwright-mcp",
+      "name": "Playwright MCP",
+      "kind": "mcp",
+      "url": "https://github.com/microsoft/playwright-mcp"
+    },
+    {
+      "id": "stripe-agent-toolkit",
+      "name": "Stripe Agent Toolkit",
+      "kind": "mcp",
+      "url": "https://github.com/stripe/agent-toolkit"
+    },
+    {
+      "id": "coinbase-agentkit",
+      "name": "Coinbase AgentKit",
+      "kind": "mcp",
+      "url": "https://github.com/coinbase/agentkit"
+    },
+    {
+      "id": "alpaca-mcp-server",
+      "name": "Alpaca MCP Server",
+      "kind": "mcp",
+      "url": "https://github.com/alpacahq/alpaca-mcp-server"
+    },
+    {
+      "id": "supabase-mcp",
+      "name": "Supabase MCP",
+      "kind": "mcp",
+      "url": "https://github.com/supabase-community/supabase-mcp"
+    },
+    {
+      "id": "notion-mcp-server",
+      "name": "Notion MCP Server",
+      "kind": "mcp",
+      "url": "https://github.com/makenotion/notion-mcp-server"
+    },
+    {
+      "id": "browserbase-mcp",
+      "name": "Browserbase MCP",
+      "kind": "mcp",
+      "url": "https://github.com/browserbase/mcp-server-browserbase"
+    }
+  ],
+  "baseline": {
+    "anthropic-skills": {
+      "at": "2026-12-18T10:01:38.078Z",
+      "verdict": "review",
+      "danger": 0,
+      "warning": 1,
+      "info": 1,
+      "files": 413,
+      "rules": [
+        "prompt-injection",
+        "remote-exec"
+      ]
+    },
+    "openai-skills": {
+      "at": "2026-12-18T10:01:40.172Z",
+      "verdict": "review",
+      "danger": 0,
+      "warning": 8,
+      "info": 1,
+      "files": 749,
+      "rules": [
+        "agent-config-tamper",
+        "comment-instructions",
+        "exfil-endpoint",
+        "hidden-unicode",
+        "remote-exec"
+      ]
+    },
+    "superpowers": {
+      "at": "2026-12-18T10:01:42.536Z",
+      "verdict": "review",
+      "danger": 0,
+      "warning": 1,
+      "info": 18,
+      "files": 236,
+      "rules": [
+        "agent-config-tamper",
+        "comment-instructions"
+      ]
+    },
+    "mcp-reference-servers": {
+      "at": "2026-12-18T10:01:44.891Z",
+      "verdict": "clear",
+      "danger": 0,
+      "warning": 0,
+      "info": 4,
+      "files": 524,
+      "rules": [
+        "hidden-unicode",
+        "key-harvest",
+        "secret-file-read"
+      ]
+    },
+    "github-mcp-server": {
+      "at": "2026-12-18T10:01:47.202Z",
+      "verdict": "review",
+      "danger": 0,
+      "warning": 6,
+      "info": 0,
+      "files": 702,
+      "rules": [
+        "agent-config-tamper",
+        "comment-instructions",
+        "hidden-unicode",
+        "prompt-injection"
+      ]
+    },
+    "playwright-mcp": {
+      "at": "2026-12-18T10:01:48.176Z",
+      "verdict": "clear",
+      "danger": 0,
+      "warning": 0,
+      "info": 0,
+      "files": 44,
+      "rules": []
+    },
+    "stripe-agent-toolkit": {
+      "at": "2026-12-18T10:01:56.917Z",
+      "verdict": "review",
+      "danger": 0,
+      "warning": 9,
+      "info": 7,
+      "files": 367,
+      "rules": [
+        "comment-instructions",
+        "remote-exec"
+      ]
+    },
+    "coinbase-agentkit": {
+      "at": "2026-12-18T10:02:02.100Z",
+      "verdict": "review",
+      "danger": 0,
+      "warning": 6,
+      "info": 9,
+      "files": 1212,
+      "rules": [
+        "comment-instructions",
+        "hidden-unicode",
+        "key-harvest",
+        "prompt-injection"
+      ]
+    },
+    "alpaca-mcp-server": {
+      "at": "2026-12-18T10:02:03.255Z",
+      "verdict": "review",
+      "danger": 0,
+      "warning": 3,
+      "info": 7,
+      "files": 48,
+      "rules": [
+        "key-harvest",
+        "remote-exec"
+      ]
+    },
+    "supabase-mcp": {
+      "at": "2026-12-18T10:02:15.236Z",
+      "verdict": "clear",
+      "danger": 0,
+      "warning": 0,
+      "info": 0,
+      "files": 328,
+      "rules": []
+    },
+    "notion-mcp-server": {
+      "at": "2026-12-18T10:02:17.368Z",
+      "verdict": "clear",
+      "danger": 0,
+      "warning": 0,
+      "info": 0,
+      "files": 47,
+      "rules": []
+    },
+    "browserbase-mcp": {
+      "at": "2026-12-18T10:02:20.027Z",
+      "verdict": "review",
+      "danger": 0,
+      "warning": 2,
+      "info": 0,
+      "files": 50,
+      "rules": [
+        "install-hook",
+        "mcp-unpinned"
+      ]
+    }
+  }
+}
